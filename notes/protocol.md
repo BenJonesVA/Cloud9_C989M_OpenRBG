@@ -101,3 +101,12 @@ User-defined default: W A S D white.
 - Speed (entry byte 10, wire value), Breath mode in green, user-observed: 9 = a steady, moderate
   breath; 1 = nothing visible in 15 s (extremely slow, or the cycle starts dark). Higher = faster,
   which matches OpenRGB's speed_min/speed_max order in the driver.
+
+## Driver checks through OpenRGB (2026-12-11)
+- Rate limit: 41 UpdateLEDs in 2 s (Custom mode) -> 3 keyboard writes, exactly 2.00 s apart,
+  last one carrying the final colour. 10 identical frames afterwards -> no write (dedupe).
+  Counted with the driver's debug log line ("Lighting written", visible with `-vv`).
+- Custom mode brightness 100% / 50% / 20%: visibly dimmer at each step (user-observed).
+- All 17 remaining effects (Colorful .. Reactive Off) shown via the CLI at speed 70%, colour
+  00A0FF where supported: all looked right, Reactive/Reactive Off light on key press (user-observed).
+- Replug recovery (udev + c989m-replug.service) and the nebula-drift gradient: pass.

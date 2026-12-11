@@ -204,6 +204,8 @@ bool CloudNineC989MController::SetLighting
                 LOG_WARNING("[%s] Lighting write accepted on retry", name.c_str());
             }
 
+            LOG_DEBUG("[%s] Lighting written, mode 0x%02X", name.c_str(), selected_mode);
+
             memcpy(last_block, block, sizeof(block));
             last_block_valid = true;
             return(true);

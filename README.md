@@ -8,8 +8,8 @@ The vendor only ships a Windows app. This project lets you control the keyboard'
 lighting on Linux through OpenRGB.
 
 > **Status: working.** The OpenRGB driver in `driver/` has been tested on the keyboard
-> (detection, a hardware effect, and per-key colours over the OpenRGB SDK). Not yet
-> submitted upstream.
+> (detection, every effect, brightness, per-key colours over the OpenRGB SDK, the write
+> rate limit, and recovery after a replug). Not yet submitted upstream.
 
 ## What works
 

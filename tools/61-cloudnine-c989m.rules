@@ -1,0 +1,3 @@
+# Cloud Nine C989M (Sonix 0c45:8006): give the logged-in user access to its hidraw nodes
+# so a locally built OpenRGB can drive the lighting. Same form as the rules OpenRGB ships.
+SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="0c45", ATTRS{idProduct}=="8006", TAG+="uaccess"

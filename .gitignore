@@ -1,0 +1,12 @@
+# Vendor binaries / extracted vendor app (proprietary, not redistributable)
+*.exe
+untrusted-extract/
+# Decompiled vendor code
+notes/ghidra/
+# VM config incl. SSH private key
+vm/
+# Upstream OpenRGB clone and build output (driver copy lives in driver/)
+openrgb-src/
+openrgb-build/
+__pycache__/
+*.pyc

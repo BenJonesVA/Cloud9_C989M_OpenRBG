@@ -318,7 +318,7 @@ void RGBController_CloudNineC989M::WriteLighting()
         settings.blue       = 0xF0;
         settings.spectrum   = (m.color_mode == MODE_COLORS_RANDOM);
         settings.brightness = (unsigned char)m.brightness;
-        settings.speed      = (m.flags & MODE_FLAG_HAS_SPEED) ? (unsigned char)m.speed : C989M_SPEED_DEFAULT;
+        settings.speed      = (m.flags & MODE_FLAG_HAS_SPEED) ? (unsigned char)m.speed : (unsigned char)C989M_SPEED_DEFAULT;
 
         if(m.colors.size() > 0)
         {

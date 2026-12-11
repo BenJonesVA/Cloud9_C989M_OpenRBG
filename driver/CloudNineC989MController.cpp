@@ -116,7 +116,7 @@ bool CloudNineC989MController::SetLighting
     {
         c989m_mode_settings fallback;
 
-        fallback.id         = (row == C989M_CUSTOM_ROW) ? C989M_MODE_CUSTOM : (unsigned char)(row + 1);
+        fallback.id         = (row == C989M_CUSTOM_ROW) ? (unsigned char)C989M_MODE_CUSTOM : (unsigned char)(row + 1);
         fallback.red        = 0xFF;
         fallback.green      = 0xFF;
         fallback.blue       = 0xFF;

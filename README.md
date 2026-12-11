@@ -7,9 +7,9 @@ and the tools used to work it out.
 The vendor only ships a Windows app. This project lets you control the keyboard's
 lighting on Linux through OpenRGB.
 
-> **Status: work in progress.** The lighting protocol is confirmed on real hardware with
-> the Python test tool (`tools/c989m_light.py`). The OpenRGB driver in `driver/` is written,
-> but it has not yet been verified on the keyboard.
+> **Status: working.** The OpenRGB driver in `driver/` has been tested on the keyboard
+> (detection, a hardware effect, and per-key colours over the OpenRGB SDK). Not yet
+> submitted upstream. Still unknown: which end of the speed range is fast.
 
 ## What works
 
@@ -55,6 +55,10 @@ sudo udevadm control --reload-rules && sudo udevadm trigger
 
 Then unplug the keyboard and plug it back in. The keyboard shows up in OpenRGB as **Cloud Nine C989M**.
 
+Detection is strict, because other Sonix keyboards reuse the generic `0c45:8006` ID: the driver
+only attaches to interface 0 when the USB strings are `SONiX` / `USB-Keyboard` and the HID
+report descriptor matches this keyboard's byte for byte.
+
 ## Protocol summary
 
 The full write-up is in [`notes/protocol.md`](notes/protocol.md).
@@ -77,7 +81,7 @@ The full write-up is in [`notes/protocol.md`](notes/protocol.md).
 | `driver/` | OpenRGB controller (C++). Copy it to `Controllers/CloudNineKeyboardController/` |
 | `notes/protocol.md` | Protocol documentation and hardware findings |
 | `notes/led_map.txt` | Key → LED index map, taken from the vendor's layout file |
-| `notes/*.log`, `notes/*.pcapng` | USB captures of the vendor app (run under Wine) talking to the keyboard |
+| `notes/*.log`, `notes/*.pcapng` | Captures of the vendor app (run under Wine) talking to the keyboard: proxy logs and USB control transfers only, no keystrokes |
 | `tools/c989m_light.py` | Standalone lighting tool. It only prints packets unless you pass `--send` |
 | `tools/uhid_proxy.py` | Virtual HID device that logs and forwards the vendor app's traffic |
 | `tools/replay.py`, `tools/sel_entries.py` | Replay and analyse the proxy logs |

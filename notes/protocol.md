@@ -22,12 +22,14 @@
   * Full spectrum checkbox -> offset 8 = 01.
   * Direction (offset 11): no UI for this device; always 00.
   * Choosing an effect and pressing Assign both send a full lighting write.
-- Still to confirm visually: static colour is applied, mode IDs, per-key map, brightness/speed ranges,
-  persistence across replug (flash), whether User defined needs any non-black key.
+- Confirmed on the keyboard since: brightness range and persistence across replug (see the
+  hardware check below). Still open: which end of the speed range is fast, and whether
+  04 F0 is the step that saves to the keyboard's storage.
 
 # Static analysis
 
-Source: Ghidra decompile of `DeviceDriver.exe` (Cloudnine-2.0.1.15 installer), see `notes/ghidra/`.
+Source: Ghidra decompile of `DeviceDriver.exe` (Cloudnine-2.0.1.15 installer), made with the scripts in
+`tools/ghidra/`. The decompiled output itself is not included.
 
 ## Transport (FUN_0045a540, hidapi-derived)
 - Device selection: VID/PID from device.xml (0C45:8006), then only HID collections whose

@@ -1,12 +1,18 @@
-# Vendor binaries / extracted vendor app (proprietary, not redistributable)
+# Vendor software: never publish (installers, extracted files, decompiled code)
 *.exe
 untrusted-extract/
-# Decompiled vendor code
 notes/ghidra/
-# VM config incl. SSH private key
+
+# Local test VM (contains a private SSH key)
 vm/
-# Upstream OpenRGB clone and build output (driver copy lives in driver/)
+
+# Local OpenRGB checkout and build
 openrgb-src/
 openrgb-build/
+
+# Personal lighting script, not part of this project
+tools/nebula-drift
+tools/nebula-drift.orig
+
 __pycache__/
 *.pyc

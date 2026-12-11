@@ -17,14 +17,15 @@
 /*---------------------------------------------------------*\
 | The C989M uses Sonix's generic VID/PID, which other       |
 | Sonix keyboards may share, so detection also checks the   |
-| product string and the report descriptor of interface 0. |
+| USB strings and the report descriptor of interface 0.     |
 \*---------------------------------------------------------*/
 #define SONIX_VID                   0x0C45
 #define CLOUD_NINE_C989M_PID        0x8006
 #define CLOUD_NINE_C989M_INTERFACE  0
 #define CLOUD_NINE_C989M_USAGE_PAGE      0x0001
 #define CLOUD_NINE_C989M_USAGE          0x06
-#define CLOUD_NINE_C989M_PRODUCT    L"SONiX USB-Keyboard"
+#define CLOUD_NINE_C989M_VENDOR     L"SONiX"
+#define CLOUD_NINE_C989M_PRODUCT    L"USB-Keyboard"
 
 /*---------------------------------------------------------*\
 | Interface 0 report descriptor, compared in full: a boot   |
@@ -46,7 +47,8 @@ DetectedControllers DetectCloudNineC989M(hid_device_info* info, const std::strin
 {
     DetectedControllers detected_controllers;
 
-    if(info->product_string == NULL || wcscmp(info->product_string, CLOUD_NINE_C989M_PRODUCT) != 0)
+    if(info->manufacturer_string == NULL || wcscmp(info->manufacturer_string, CLOUD_NINE_C989M_VENDOR)  != 0
+    || info->product_string      == NULL || wcscmp(info->product_string,      CLOUD_NINE_C989M_PRODUCT) != 0)
     {
         return(detected_controllers);
     }

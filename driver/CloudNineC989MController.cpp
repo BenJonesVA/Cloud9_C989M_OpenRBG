@@ -199,6 +199,11 @@ bool CloudNineC989MController::SetLighting
     {
         if(WriteBlock(block))
         {
+            if(attempt > 0)
+            {
+                LOG_WARNING("[%s] Lighting write accepted on retry", name.c_str());
+            }
+
             memcpy(last_block, block, sizeof(block));
             last_block_valid = true;
             return(true);

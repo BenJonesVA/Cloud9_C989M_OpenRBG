@@ -1,0 +1,10 @@
+# Started by udev (tools/61-cloudnine-c989m.rules) when the Cloud Nine C989M's lighting
+# interface appears. OpenRGB keeps a handle to the old device after a replug, so restart it.
+# try-restart: does nothing if the services aren't running (e.g. at login before they start).
+[Unit]
+Description=Restart OpenRGB after the Cloud Nine C989M is replugged
+
+[Service]
+Type=oneshot
+ExecStartPre=/usr/bin/sleep 5
+ExecStart=/usr/bin/systemctl --user try-restart openrgb-server.service nebula-drift.service

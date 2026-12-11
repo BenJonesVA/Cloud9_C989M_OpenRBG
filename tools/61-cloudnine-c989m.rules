@@ -1,3 +1,11 @@
 # Cloud Nine C989M (Sonix 0c45:8006): give the logged-in user access to its hidraw nodes
 # so a locally built OpenRGB can drive the lighting. Same form as the rules OpenRGB ships.
 SUBSYSTEMS=="usb|hidraw", ATTRS{idVendor}=="0c45", ATTRS{idProduct}=="8006", TAG+="uaccess"
+
+# Optional: when the lighting interface (interface 0) appears again after a replug, start the
+# user unit c989m-replug.service, which restarts OpenRGB (it keeps a handle to the old device).
+# Remove these two lines if you don't use that unit. (Two steps, because every ATTRS{} key in
+# one rule must match on the same parent device: the IDs are on the USB device, the interface
+# number on its child interface.)
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="0c45", ATTRS{idProduct}=="8006", ENV{C989M_HIDRAW}="1"
+ACTION=="add", SUBSYSTEM=="hidraw", ENV{C989M_HIDRAW}=="1", ATTRS{bInterfaceNumber}=="00", TAG+="systemd", ENV{SYSTEMD_USER_WANTS}+="c989m-replug.service"

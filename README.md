@@ -60,6 +60,21 @@ Detection is strict, because other Sonix keyboards reuse the generic `0c45:8006`
 only attaches to interface 0 when the USB strings are `SONiX` / `USB-Keyboard` and the HID
 report descriptor matches this keyboard's byte for byte.
 
+### 3. Optional: recover after a replug
+
+This OpenRGB build has no HID hot-plug support. After the keyboard is unplugged and plugged back
+in, OpenRGB keeps a handle to the old device and lighting writes fail until it restarts. The
+udev rule's second part starts `tools/c989m-replug.service` (a systemd **user** unit) when the
+lighting interface appears, which restarts the OpenRGB server:
+
+```sh
+cp tools/c989m-replug.service ~/.config/systemd/user/
+systemctl --user daemon-reload
+```
+
+Edit its `ExecStart` line to match the names of your own OpenRGB services. If you don't
+want this, delete the last two lines of the udev rule.
+
 ## Protocol summary
 
 The full write-up is in [`notes/protocol.md`](notes/protocol.md).
@@ -88,7 +103,8 @@ The full write-up is in [`notes/protocol.md`](notes/protocol.md).
 | `tools/replay.py`, `tools/sel_entries.py` | Replay and analyse the proxy logs |
 | `tools/parse_layout.py`, `tools/gen_matrix.py` | Build the LED map and OpenRGB matrix from the vendor layout |
 | `tools/ghidra/` | Ghidra headless scripts used for the static analysis |
-| `tools/61-cloudnine-c989m.rules` | udev rule for access without root |
+| `tools/61-cloudnine-c989m.rules` | udev rule for access without root, and the replug trigger |
+| `tools/c989m-replug.service` | systemd user unit that restarts OpenRGB after a replug |
 
 ### Testing without OpenRGB
 

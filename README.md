@@ -9,7 +9,7 @@ lighting on Linux through OpenRGB.
 
 > **Status: working.** The OpenRGB driver in `driver/` has been tested on the keyboard
 > (detection, a hardware effect, and per-key colours over the OpenRGB SDK). Not yet
-> submitted upstream. Still unknown: which end of the speed range is fast.
+> submitted upstream.
 
 ## What works
 
@@ -17,7 +17,8 @@ lighting on Linux through OpenRGB.
   Scrolling, Rolling, Pinwheel, Explode, Launch, Ripples, Flowing, Sine wave, Tilt, Shuttle,
   Single on, Single off, and User defined (per-key colour)
 - Per-key colours, including the macro keys M1–M10
-- Brightness (0–5, where 0 = off), speed (1–9), and a single colour or the full spectrum
+- Brightness (0–5, where 0 = off), speed (1–9, higher is faster; 1 is very slow), and a single
+  colour or the full spectrum
 - Settings are saved to the keyboard and survive unplugging it
 
 ### Limitations

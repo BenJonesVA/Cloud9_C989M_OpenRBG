@@ -23,8 +23,8 @@
   * Direction (offset 11): no UI for this device; always 00.
   * Choosing an effect and pressing Assign both send a full lighting write.
 - Confirmed on the keyboard since: brightness range and persistence across replug (see the
-  hardware check below). Still open: which end of the speed range is fast, and whether
-  04 F0 is the step that saves to the keyboard's storage.
+  hardware check below). Still open: whether 04 F0 is the step that saves to the keyboard's
+  storage.
 
 # Static analysis
 
@@ -98,3 +98,6 @@ User-defined default: W A S D white.
 - Driver: brightness range 0..5 on the wire (0 = off).
 - Persistence: after unplug/replug the keyboard came back with the last written setting (static red),
   so every full write is stored on the keyboard (likely flash). Unknown whether 04 F0 is the "save" step.
+- Speed (entry byte 10, wire value), Breath mode in green, user-observed: 9 = a steady, moderate
+  breath; 1 = nothing visible in 15 s (extremely slow, or the cycle starts dark). Higher = faster,
+  which matches OpenRGB's speed_min/speed_max order in the driver.

@@ -1,10 +1,5 @@
-# Vendor software: never publish (installers, extracted files, decompiled code)
+# Vendor software: never publish
 *.exe
-untrusted-extract/
-notes/ghidra/
-
-# Local test VM (contains a private SSH key)
-vm/
 
 # Local OpenRGB checkout and build
 openrgb-src/
